@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kerala Blasters FC</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: #001f3f;
+      color: #ffeb3b;
+      padding: 20px;
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: #ffeb3b;
+      margin: 0 15px;
+      text-decoration: none;
+      font-size: 1.2rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(135deg, #ffeb3b, #001f3f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-logo {
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: auto;
+      z-index: 10;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-top: 220px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      max-width: 600px;
+    }
+
+    .floating-ball {
+      position: absolute;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Fan Section */
+    .fans {
+      padding: 100px 20px;
+      background: #ffeb3b;
+      text-align: center;
+      color: #001f3f;
+    }
+
+    .fans h2 {
+      font-size: 2.5rem;
+    }
+
+    .fans img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      margin: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Team Section */
+    .team {
+      padding: 100px 20px;
+      background: #001f3f;
+      text-align: center;
+      color: #ffeb3b;
+    }
+
+    .team h2 {
+      font-size: 2.5rem;
+    }
+
+    .player-cards {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .player-card {
+      width: 220px;
+      height: 280px;
+      background: #ffeb3b;
+      border-radius: 20px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      position: relative;
+      transition: background-color 0.3s ease;
+    }
+
+    .player-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+
+    .player-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .player-card:hover {
+      background-color: black;
+    }
+
+    /* Moments Section */
+    .moments {
+      padding: 100px 20px;
+      background: linear-gradient(45deg, #ffeb3b, #001f3f);
+      color: white;
+      text-align: center;
+    }
+
+    .moments h2 {
+      font-size: 2.5rem;
+    }
+
+    .moment-gallery {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .moment-gallery img {
+      width: 280px;
+      height: 180px;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Kravin KBFC Section */
+    .kravin-section {
+      text-align:justify;
+      padding: 100px 20px;
+      background: linear-gradient(135deg, #001f3f, #ffeb3b);
+      color: white;
+    }
+
+    .kravin-section h1 {
+      text-align: center;
+      font-size: 3rem;
+      color: #358be2;
+    }
+
+    .kravin-section p {
+      font-size: 1.5rem;
+      max-width: 700px;
+      margin: 20px auto;
+      color: #001f3f;
+    }
+
+    .kravin-gallery {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .kravin-gallery img {
+      width: 250px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    span{
+        color: #f2ff00;
+    }
+   .hh{
+    color: aliceblue;
+   }
+  </style>
+</head>
+<body>
+
+  <header>
+    MANJAPPADA <br>
+   <h7 class="hh">Official Fan Page Of Kerala Blasters FC</h7>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <img src="./images/images.png" alt="Kerala Blasters Logo" class="hero-logo">
+    <h1>Welcome to <span>MANJAPPADA</span> </h1>
+    <p> <span>The Pride of Kerala! Join The Manjappada And Support Our Favorite Team.</span></p>
+    <img src="./images/ball.png" class="floating-ball ball1" style="width:50px; top:20%; left:10%;">
+    <img src="./images/ball.png" class="floating-ball ball2" style="width:40px; top:50%; left:80%;">
+    <img src="./images/ball.png" class="floating-ball ball3" style="width:60px; top:70%; left:30%;">
+  </section>
+
+  <!-- Fan Section -->
+  <section class="fans">
+    <h2>Manjappada - The Yellow Army</h2>
+    <p>The most passionate fan base in Indian football.</p>
+    <div>
+      <img src="https://pbs.twimg.com/media/F7W9g3NWUAAms6O.jpg:large" alt="Fans 1">
+      <img src="https://d1lw7quxsps2x5.cloudfront.net/wp-content/uploads/2024/08/banenr3-e1725259771865.jpg" alt="Fans 2">
+      <img src="https://i.pinimg.com/736x/8f/3c/2e/8f3c2ef0c3c35722c48d6bdf45102f1a.jpg" alt="Fans 3">
+      <img src="https://i.pinimg.com/736x/96/e4/37/96e43785783228ed81091dcddf7c2351.jpg" alt="Fans 4">
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team">
+    <h2>Our Star Players</h2>
+    <div class="player-cards">
+      <div class="player-card">
+        <img src="https://www.indiansuperleague.com/static-assets/images/players/161666.png?v=103.11" alt="Player 1">
+      </div>
+      <div class="player-card">
+        <img src="https://www.indiansuperleague.com/static-assets/images/players/46791.png?v=103.11" alt="Player 2">
+      </div>
+      <div class="player-card">
+        <img src="https://www.indiansuperleague.com/static-assets/images/players/157115.png?v=103.11" alt="Player 3">
+      </div>
+      <div class="player-card">
+        <img src="https://www.indiansuperleague.com/static-assets/images/players/163123.png?v=103.11" alt="Player 4">
+      </div>
+      <div class="player-card">
+        <img src="https://www.indiansuperleague.com/static-assets/images/players/63700.png?v=103.11" alt="Player 5">
+      </div>
+      <div class="player-card">
+        <img src="https://www.indiansuperleague.com/static-assets/images/players/163109.png?v=103.11" alt="Player 6">
+      </div>
+    </div>
+  </section>
+
+  <!-- Moments Section -->
+  <section class="moments">
+    <h2>Golden Moments</h2>
+    <div class="moment-gallery">
+      <img src="https://www.indiansuperleague.com/static-assets/waf-images/d5/6a/eb/16-9/yZg7HAuNtd.jpg?v=100.71&w=600" alt="Moment 1">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCns3SnnFGAkkeI1wGEeCsfQue7aO777fCHw&s" alt="Moment 2">
+      <img src="https://parimatchnews.com/wp-content/uploads/2022/09/%D1%87.jpeg" alt="Moment 3">
+      <img src="https://images.cnbctv18.com/wp-content/uploads/2023/12/ivan-vukomanovic-with-the-kbfc-players-appreciating-the-crowd-support-1019x573.jpg" alt="Moment 4">
+    </div>
+  </section>
+
+  <!-- Kravin KBFC Section -->
+  <section class="kravin-section" id="kravin">
+    <h1> <span>Kravin' Chips</span>  </h1>
+    <p>The Kerala Blasters Football Club (KBFC) offers a variety of products, including official team merchandise and food and beverage items through their associated brands Kravin' Chips and Tish.</p>
+    <div class="kravin-gallery">
+      <img src="https://d1lw7quxsps2x5.cloudfront.net/wp-content/uploads/2024/11/104.png" alt="Kravin Image 1">
+      <img src="https://d1lw7quxsps2x5.cloudfront.net/wp-content/uploads/2024/11/103.png" alt="Kravin Image 2">
+      <img src="https://d1lw7quxsps2x5.cloudfront.net/wp-content/uploads/2024/11/102.png" alt="Kravin Image 3">
+      <img src="https://d1lw7quxsps2x5.cloudfront.net/wp-content/uploads/2024/11/101.png" alt="Kravin Image 4">
+    </div>
+  </section>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero Timeline
+    const heroTimeline = gsap.timeline();
+    heroTimeline
+      .from(".hero-logo", {opacity: 0, scale: 0.5, duration: 1.5, ease: "elastic.out(1, 0.5)"})
+      .from(".hero h1", {opacity: 0, y: -50, duration: 1.5, ease: "bounce"}, "-=1")
+      .from(".hero p", {opacity: 0, y: 50, duration: 1.5, ease: "power2.out"}, "-=1");
+
+    // Logo Swing
+    gsap.fromTo(".hero-logo", 
+      { rotation: -15 }, 
+      { rotation: 15, duration: 1.5, repeat: -1, yoyo: true, ease: "power1.inOut" }
+    );
+
+    // Hero text floating
+    gsap.to(".hero h1, .hero p", {
+      y: -20,
+      duration: 3,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut"
+    });
+
+    // Floating footballs
+    gsap.utils.toArray(".floating-ball").forEach((ball, i) => {
+      gsap.to(ball, {
+        y: () => gsap.utils.random(-30, 30),
+        x: () => gsap.utils.random(-30, 30),
+        rotation: () => gsap.utils.random(-180, 180),
+        duration: () => gsap.utils.random(3, 6),
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        delay: i * 0.5
+      });
+    });
+
+    // Fans Section animation
+    gsap.utils.toArray(".fans img").forEach((img, i) => {
+      gsap.fromTo(img,
+        { opacity: 0, y: 50, scale: 0.8 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 1.2,
+          delay: i * 0.2,
+          ease: "power2.out",
+          scrollTrigger: { trigger: ".fans", start: "top 80%" },
+          onComplete: () => {
+            gsap.to(img, {
+              y: "+=10",
+              repeat: -1,
+              yoyo: true,
+              duration: 2 + i * 0.2,
+              ease: "sine.inOut"
+            });
+          }
+        }
+      );
+    });
+
+    // Player Cards animation
+    gsap.from(".player-card", {
+      opacity: 0,
+      y: 100,
+      rotationY: 90,
+      stagger: 0.3,
+      duration: 1.5,
+      ease: "back.out(1.7)",
+      scrollTrigger: {trigger: ".team", start: "top 80%"}
+    });
+
+    // Golden Moments images animation
+    gsap.utils.toArray(".moment-gallery img").forEach((img, i) => {
+      gsap.fromTo(img,
+        { opacity: 0, y: 50, rotation: -5, scale: 0.9 },
+        {
+          opacity: 1,
+          y: 0,
+          rotation: 0,
+          scale: 1,
+          duration: 1.2,
+          delay: i * 0.2,
+          ease: "power2.out",
+          scrollTrigger: { trigger: ".moments", start: "top 80%" },
+          onComplete: () => {
+            gsap.to(img, {
+              y: "+=10",
+              rotation: 3,
+              repeat: -1,
+              yoyo: true,
+              duration: 2 + i * 0.2,
+              ease: "sine.inOut"
+            });
+          }
+        }
+      );
+    });
+
+    // Kravin Section text animation
+    gsap.from(".kravin-section h1", {opacity: 0, y: -50, duration: 1.5, ease: "bounce"});
+    gsap.from(".kravin-section p", {opacity: 0, y: 50, duration: 1.5, ease: "power2.out", delay: 0.5});
+
+    // Kravin Gallery animation
+    gsap.from(".kravin-gallery img", {
+      opacity: 0,
+      y: 50,
+      stagger: 0.3,
+      duration: 1.5,
+      ease: "power2.out",
+      scrollTrigger: {trigger: ".kravin-section", start: "top 80%"}
+    });
+  </script>
+
+</body>
+</html>
